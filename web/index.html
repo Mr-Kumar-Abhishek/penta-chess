@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Penta-Chess — 5-Player Pentagonal Chess (Rust + WASM)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">♛</span>
+      <div>
+        <h1>Penta-Chess</h1>
+        <p class="subtitle">5-Player 160-Square Pentagonal Chess · Rust <code>no_std</code> + WebAssembly</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="docs.html?doc=GDD">GDD</a>
+      <a href="docs.html?doc=SDLC">SDLC</a>
+      <a href="docs.html?doc=AGILE-SPRINTS">Agile Sprints</a>
+      <a href="docs.html?doc=COCOMO">COCOMO II</a>
+      <a href="https://github.com/Mr-Kumar-Abhishek/penta-chess" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <section class="board-panel">
+      <div class="turn-banner" id="turnBanner">Loading WebAssembly engine…</div>
+      <div class="board-wrap">
+        <svg id="boardSvg" viewBox="-265 -265 530 530" role="img" aria-label="160-square 5-player pentagonal chess board"></svg>
+      </div>
+      <div class="seat-legend">
+        <span class="badge white" id="badge0">White</span>
+        <span class="badge crimson" id="badge1">Crimson</span>
+        <span class="badge gold" id="badge2">Gold</span>
+        <span class="badge emerald" id="badge3">Emerald</span>
+        <span class="badge cobalt" id="badge4">Cobalt</span>
+        <button id="btnRotate" class="btn small" type="button" title="Rotate board 72°">↻ Rotate</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <h2>5-Player PvP Link</h2>
+        <p class="hint">Create a room to invite Crimson, Gold, Emerald, and Cobalt via live WebRTC P2P links, or share async turn links.</p>
+        <div class="btn-row">
+          <button id="btnCreateRoom" class="btn primary">Create PvP Room</button>
+          <button id="btnHotseat" class="btn">Local Hotseat</button>
+        </div>
+        <div id="pvpInfo" class="pvp-info hidden">
+          <div class="kv"><span>Room</span><code id="roomCode">—</code></div>
+          <div class="kv"><span>Your Seat</span><strong id="seatLabel">Host (White)</strong></div>
+          <div class="kv"><span>Peer Status</span><span id="peerStatus">Initializing…</span></div>
+          <div class="invite-group">
+            <label>Invite Crimson (Player 2)</label>
+            <div class="copy-row"><input id="link1" type="text" readonly /><button class="btn small" data-copy="link1">Copy</button></div>
+            <label>Invite Gold (Player 3)</label>
+            <div class="copy-row"><input id="link2" type="text" readonly /><button class="btn small" data-copy="link2">Copy</button></div>
+            <label>Invite Emerald (Player 4)</label>
+            <div class="copy-row"><input id="link3" type="text" readonly /><button class="btn small" data-copy="link3">Copy</button></div>
+            <label>Invite Cobalt (Player 5)</label>
+            <div class="copy-row"><input id="link4" type="text" readonly /><button class="btn small" data-copy="link4">Copy</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Async Turn Link</h2>
+        <p class="hint">Every move is encoded in this URL so players can also take turns asynchronously.</p>
+        <div class="copy-row">
+          <input id="turnLink" type="text" readonly />
+          <button class="btn small" data-copy="turnLink">Copy</button>
+        </div>
+        <div class="btn-row" style="margin-top: 10px;">
+          <button id="btnNewGame" class="btn">Reset Match</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Move History</h2>
+        <ol id="moveList" class="move-list"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
